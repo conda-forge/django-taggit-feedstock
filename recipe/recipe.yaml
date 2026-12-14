@@ -1,37 +1,41 @@
-{% set version = "6.1.0" %}
+schema_version: 1
+
+context:
+  version: "6.1.0"
 
 package:
   name: django-taggit
-  version: {{ version }}
+  version: ${{ version }}
 
 source:
-  url: https://pypi.io/packages/source/d/django-taggit/django_taggit-{{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/d/django-taggit/django_taggit-${{ version }}.tar.gz
   sha256: c4d1199e6df34125dd36db5eb0efe545b254dec3980ce5dd80e6bab3e78757c3
 
 build:
   number: 0
   noarch: python
-  script: {{ PYTHON }} -m pip install . -vv
+  script: ${{ PYTHON }} -m pip install . -vv
 
 requirements:
   host:
-    - python >=3.5
+    - python ${{ python_min }}.*
     - pip
   run:
-    - python >=3.5
+    - python >=${{ python_min }}
     - django >=1.11
 
-test:
-  imports:
-    - taggit
-    - taggit.migrations
-  requires:
-    - pip
-  commands:
-    - pip check
+tests:
+  - python:
+      imports:
+        - taggit
+        - taggit.migrations
+      pip_check: true
+      python_version:
+        - ${{ python_min }}
+        - '*'
 
 about:
-  home: http://github.com/alex/django-taggit/tree/master
+  homepage: http://github.com/alex/django-taggit/tree/master
   license: BSD-3-Clause
   license_family: BSD
   license_file: LICENSE
