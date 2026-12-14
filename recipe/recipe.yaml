@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "6.1.0"
+  version: "7.0.0"
 
 package:
   name: django-taggit
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/d/django-taggit/django_taggit-${{ version }}.tar.gz
-  sha256: c4d1199e6df34125dd36db5eb0efe545b254dec3980ce5dd80e6bab3e78757c3
+  sha256: 338b7af0f3417f079a2a4346da1677a1e0d4ca0aba1b04a4e12c9e3a85450a7a
 
 build:
   number: 0
@@ -19,10 +19,12 @@ build:
 requirements:
   host:
     - python ${{ python_min }}.*
+    - setuptools >=64.0
+    - wheel
     - pip
   run:
     - python >=${{ python_min }}
-    - django >=1.11
+    - django >=5.2
 
 tests:
   - python:
@@ -35,7 +37,8 @@ tests:
         - '*'
 
 about:
-  homepage: http://github.com/alex/django-taggit/tree/master
+  homepage: https://github.com/jazzband/django-taggit
+  documentation: https://django-taggit.readthedocs.io
   license: BSD-3-Clause
   license_family: BSD
   license_file: LICENSE
